@@ -13,7 +13,18 @@ export class UsersService {
     ) { }
 
     async findAll(): Promise<User[]> {
-        return await this.userRepository.find();
+        return await this.userRepository.find({
+            relations: {
+                addresses: true
+            },
+            select: {
+                addresses: {
+                    alias: true,
+                    street: true,
+                    number: true
+                }
+            }
+        });
     }
 
     async create(user: CreateUserDto) {

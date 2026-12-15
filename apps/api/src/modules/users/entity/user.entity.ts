@@ -1,9 +1,26 @@
-import { Column, Entity } from "typeorm";
+import { Column, Entity, OneToMany } from "typeorm";
 import { BaseEntity } from "../../../common/entities/baseEntity";
 import { Role } from "../enums/role.enum";
+import { Address } from "../../address/entity/address.entity";
 
 @Entity("user")
 export class User extends BaseEntity {
+    @Column({
+        name: "firebase_uid",
+        unique: true,
+        nullable: true,
+        type: "uuid"
+    })
+    firebase_uid?: string
+
+    @Column({
+        name: "push_token",
+        unique: true,
+        nullable: true,
+        type: "varchar"
+    })
+    push_token?: string
+
     @Column({
         name: "name",
         type: "varchar",
@@ -74,4 +91,7 @@ export class User extends BaseEntity {
         default: 0,
     })
     historyPoints!: number;
+
+    @OneToMany(() => Address, (address) => address.user)
+    addresses?: Address[]
 }
