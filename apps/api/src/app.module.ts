@@ -6,8 +6,9 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { databaseConfig } from './config/database'
 import { UsersModule } from './modules/users/users.module';
 import { AuthModule } from './auth/auth/auth.module';
+import { AddressModule } from './modules/address/address.module';
 
-const domainsModules = [AuthModule, UsersModule];
+const domainsModules = [AuthModule, UsersModule, AddressModule];
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
