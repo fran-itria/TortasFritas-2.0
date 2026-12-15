@@ -5,8 +5,9 @@ import { ConfigModule } from '@nestjs/config';
 import { ScheduleModule } from '@nestjs/schedule';
 import { databaseConfig } from './config/database'
 import { UsersModule } from './modules/users/users.module';
+import { AuthModule } from './auth/auth/auth.module';
 
-const domainsModules = [UsersModule];
+const domainsModules = [AuthModule, UsersModule];
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
