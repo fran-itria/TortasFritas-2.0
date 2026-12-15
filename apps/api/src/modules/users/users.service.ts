@@ -37,4 +37,16 @@ export class UsersService {
             throw error;
         }
     }
+
+    async findById(id: string): Promise<User | null> {
+        return await this.userRepository.findOne({ where: { id } });
+    }
+
+    findByEmailWithPassword(email: string): Promise<User | null> {
+        return this.userRepository
+            .createQueryBuilder('user')
+            .addSelect('user.password')
+            .where('user.email = :email', { email })
+            .getOne();
+    }
 }
