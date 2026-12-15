@@ -12,6 +12,10 @@ export class UsersService {
         private readonly userRepository: Repository<User>
     ) { }
 
+    async findAll(): Promise<User[]> {
+        return await this.userRepository.find();
+    }
+
     async create(user: CreateUserDto) {
         try {
             let { password } = user
