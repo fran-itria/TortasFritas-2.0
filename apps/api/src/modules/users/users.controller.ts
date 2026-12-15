@@ -12,13 +12,6 @@ export class UsersController {
         private readonly usersService: UsersService
     ) { }
 
-    @Post()
-    @Public()
-    async createUser(@Res() res: Response, @Body() body: CreateUserDto) {
-        const user = await this.usersService.create(body);
-        res.status(201).json(user);
-    }
-
     @Get()
     @Roles(Role.ADMIN)
     async getAllUsers(@Res() res: Response) {

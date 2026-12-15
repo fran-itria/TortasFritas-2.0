@@ -5,12 +5,15 @@ import {
     HttpCode,
     HttpStatus,
     Post,
+    Res,
 } from '@nestjs/common';
+import type { Response } from "express";
 import { AuthService } from './auth.service';
 import { Public } from '../../common/decorators/public.decorator';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { User } from '../../modules/users/entity/user.entity';
 import { LoginDto } from './dto/login.dto';
+import { CreateUserDto } from '../../modules/users/dto/create-user.dto';
 // import { LoginDto } from './dto/login.dto';
 
 @Controller('auth')
@@ -23,6 +26,13 @@ export class AuthController {
     @Post('login')
     login(@Body() dto: LoginDto) {
         return this.authService.login(dto);
+    }
+
+    @Post()
+    @Public()
+    async createUser(@Res() res: Response, @Body() body: CreateUserDto) {
+        const user = await this.authService.create(body);
+        res.status(201).json(user);
     }
 
     /** Endpoint protegido de referencia: requiere Bearer token. */

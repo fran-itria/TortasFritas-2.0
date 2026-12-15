@@ -8,6 +8,8 @@ import { LoginDto } from './dto/login.dto';
 import { JwtPayload } from './types/jwt-payload.type';
 import { User } from '../../modules/users/entity/user.entity';
 import { UsersService } from '../../modules/users/users.service';
+import { CreateUserDto } from '../../modules/users/dto/create-user.dto';
+
 
 export interface AuthResponse {
     accessToken: string;
@@ -40,11 +42,13 @@ export class AuthService {
         return this.buildResponse(user);
     }
 
+    async create(user: CreateUserDto) {
+        return this.buildResponse(await this.usersService.create(user));
+    }
+
     private buildResponse(user: User): AuthResponse {
         const payload: JwtPayload = {
-            sub: user.id,
-            email: user.email,
-            role: user.role,
+            sub: user.id
         };
 
         const { password: _password, ...safeUser } = user;
