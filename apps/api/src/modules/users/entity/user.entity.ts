@@ -1,0 +1,76 @@
+import { Column, Entity } from "typeorm";
+import { BaseEntity } from "../../../common/entities/baseEntity";
+import { Role } from "../enums/role.enum";
+
+@Entity("user")
+export class User extends BaseEntity {
+    @Column({
+        name: "name",
+        type: "varchar",
+        length: 100,
+        nullable: false,
+    })
+    name!: string;
+
+    @Column({
+        name: "lastname",
+        type: "varchar",
+        length: 100,
+        nullable: false,
+    })
+    last_name!: string;
+
+    @Column({
+        name: "email",
+        type: "varchar",
+        length: 100,
+        nullable: false,
+        unique: true
+    })
+    email!: string;
+
+    @Column({
+        name: "password",
+        type: "varchar",
+        length: 100,
+        nullable: false,
+    })
+    password!: string;
+
+    @Column({
+        name: "phone",
+        type: "varchar",
+        length: 20,
+        nullable: true,
+    })
+    phone!: string | null;
+
+    @Column({
+        name: "role",
+        type: "enum",
+        enum: [Role.ADMIN, Role.CLIENT],
+        default: Role.CLIENT,
+    })
+    role!: Role;
+
+    @Column({
+        name: "is_active",
+        type: "boolean",
+        default: true,
+    })
+    isActive!: boolean;
+
+    @Column({
+        name: "points",
+        type: "integer",
+        default: 0,
+    })
+    points!: number;
+
+    @Column({
+        name: "history_points",
+        type: "integer",
+        default: 0,
+    })
+    historyPoints!: number;
+}
