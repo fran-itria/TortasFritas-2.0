@@ -1,15 +1,18 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
 import { ConfigModule } from '@nestjs/config';
 import { ScheduleModule } from '@nestjs/schedule';
-import { databaseConfig } from './config/database.js'
+import { databaseConfig } from './config/database'
+import { UsersModule } from './modules/users/users.module';
 
+const domainsModules = [UsersModule];
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     ScheduleModule.forRoot(),
     ...databaseConfig,
+    ...domainsModules
   ],
   controllers: [AppController],
   providers: [AppService],
