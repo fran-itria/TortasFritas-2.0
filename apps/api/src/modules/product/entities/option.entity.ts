@@ -1,12 +1,16 @@
-import { Column, Entity, JoinColumn, ManyToOne } from "typeorm";
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from "typeorm";
 import { BaseEntity } from "../../../common/entities/baseEntity";
 import { GroupOptions } from "./group-options.entity";
+import { OrderItemOption } from "../../order/entities/order-item-option.entity";
 
 @Entity("option")
 export class Option extends BaseEntity {
     @ManyToOne(() => GroupOptions, (group) => group.options, { onDelete: "CASCADE" })
     @JoinColumn({ name: "groupOptionsId" })
     groupOption!: GroupOptions
+
+    @OneToMany(() => OrderItemOption, (itemOption) => itemOption.option)
+    orderItemOptions!: OrderItemOption[]
 
     @Column({
         name: "name",

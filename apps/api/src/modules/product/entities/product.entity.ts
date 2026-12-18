@@ -3,6 +3,7 @@ import { BaseEntity } from "../../../common/entities/baseEntity";
 import { Category } from "../../category/entity/category.entity";
 import { ProductImage } from "./product-image.entity";
 import { ProductGroup } from "./product-group.entity";
+import { OrderItem } from "../../order/entities/order-item.entity";
 
 @Entity("product")
 export class Product extends BaseEntity {
@@ -13,8 +14,11 @@ export class Product extends BaseEntity {
     @OneToMany(() => ProductGroup, (group) => group.product)
     productGroup!: ProductGroup[]
 
-    @OneToMany(() => ProductImage, (image) => image.product, { onDelete: "CASCADE" })
+    @OneToMany(() => ProductImage, (image) => image.product)
     images!: ProductImage[]
+
+    @OneToMany(() => OrderItem, (item) => item.product)
+    items!: OrderItem[]
 
     @Column({
         name: "name",

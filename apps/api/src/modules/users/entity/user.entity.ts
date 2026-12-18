@@ -2,6 +2,8 @@ import { Column, Entity, OneToMany } from "typeorm";
 import { BaseEntity } from "../../../common/entities/baseEntity";
 import { Role } from "@delivery/shared";
 import { Address } from "../../address/entity/address.entity";
+import { Order } from "../../order/entities/order.entity";
+import { Payment } from "../../order/entities/payment.entity";
 
 @Entity("user")
 export class User extends BaseEntity {
@@ -94,4 +96,10 @@ export class User extends BaseEntity {
 
     @OneToMany(() => Address, (address) => address.user)
     addresses?: Address[]
+
+    @OneToMany(() => Order, (order) => order.user)
+    orders?: Order[]
+
+    @OneToMany(() => Payment, (payment) => payment.verifiedBy)
+    payments?: Payment[]
 }
