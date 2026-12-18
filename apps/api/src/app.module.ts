@@ -8,8 +8,17 @@ import { AuthModule } from './auth/auth/auth.module';
 import { AddressModule } from './modules/address/address.module';
 import { ConfigurationShopModule } from './modules/configurationShop/configurationShop.module';
 import { ConfigModule } from '@nestjs/config';
+import { ProductModule } from './modules/product/product.module';
+import { CategoryModule } from './modules/category/category.module';
 
-const domainsModules = [AuthModule, UsersModule, AddressModule, ConfigurationShopModule];
+const domainsModules = [
+  AuthModule,
+  UsersModule,
+  AddressModule,
+  ConfigurationShopModule,
+  CategoryModule,
+  ProductModule
+];
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
