@@ -1,6 +1,6 @@
 import { Column, Entity, OneToMany } from "typeorm";
 import { BaseEntity } from "../../../common/entities/baseEntity";
-import { Role } from "../enums/role.enum";
+import { Role } from "@delivery/shared";
 import { Address } from "../../address/entity/address.entity";
 
 @Entity("user")

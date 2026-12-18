@@ -1,7 +1,7 @@
 import { Body, Controller, Patch, Post, Res } from '@nestjs/common';
 import { configurationShopService } from './configurationShop.service';
 import { Roles } from '../../common/decorators/roles.decorator';
-import { Role } from '../users/enums/role.enum';
+import { Role } from '@delivery/shared';
 import { Response } from 'express';
 import { UpdateConfigDto } from './dto/update.dto';
 

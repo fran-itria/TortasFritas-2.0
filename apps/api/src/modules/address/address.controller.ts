@@ -3,7 +3,7 @@ import { AddressService } from './address.service';
 import { Public } from '../../common/decorators/public.decorator';
 import { CreateAddressDto } from './dto/create-address.dto';
 import type { Response } from 'express';
-import { Role } from '../users/enums/role.enum';
+import { Role } from '@delivery/shared';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Roles } from '../../common/decorators/roles.decorator';
 import { UpdateAddress } from './dto/update-address.dto';

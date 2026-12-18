@@ -1,5 +1,5 @@
 import { IsEnum, IsOptional, IsString } from "class-validator";
-import { Role } from "../enums/role.enum";
+import { Role } from "@delivery/shared";
 
 export class CreateUserDto {
     @IsString()

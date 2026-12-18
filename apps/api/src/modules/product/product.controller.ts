@@ -4,7 +4,7 @@ import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { CreateGroupOptionDto } from './dto/groupOption.dto';
 import { Roles } from '../../common/decorators/roles.decorator';
-import { Role } from '../users/enums/role.enum';
+import { Role } from '@delivery/shared';
 import { CreateOptionDto } from './dto/create-option.dto';
 import { Response } from 'express';
 import { Public } from '../../common/decorators/public.decorator';

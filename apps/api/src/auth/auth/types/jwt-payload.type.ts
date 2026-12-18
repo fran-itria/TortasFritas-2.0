@@ -1,4 +1,4 @@
-import { Role } from "../../../modules/users/enums/role.enum";
+import { Role } from "@delivery/shared";
 
 export interface JwtPayload {
   /** id del usuario */

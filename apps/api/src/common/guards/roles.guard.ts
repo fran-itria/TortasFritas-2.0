@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { ROLES_KEY } from '../decorators/roles.decorator';
-import { Role } from '../../modules/users/enums/role.enum';
+import { Role } from '@delivery/shared';
 import { User } from '../../modules/users/entity/user.entity';
 
 /**

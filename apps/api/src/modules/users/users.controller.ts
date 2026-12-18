@@ -3,7 +3,7 @@ import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import type { Response } from "express";
 import { Public } from '../../common/decorators/public.decorator';
-import { Role } from './enums/role.enum';
+import { Role } from '@delivery/shared';
 import { Roles } from '../../common/decorators/roles.decorator';
 
 @Controller('users')
