@@ -1,5 +1,6 @@
-import { Column, Entity } from "typeorm";
+import { Column, Entity, ManyToMany } from "typeorm";
 import { BaseEntity } from "../../../common/entities/baseEntity";
+import { Product } from "../../product/entities/product.entity";
 
 @Entity("category")
 export class Category extends BaseEntity {
@@ -11,8 +12,12 @@ export class Category extends BaseEntity {
 
     @Column({
         name: "active",
-        type: "bool"
+        type: "bool",
+        default: "true"
     })
     active!: boolean
+
+    @ManyToMany(() => Product, (product) => product.categories)
+    products!: Product[]
 
 }
