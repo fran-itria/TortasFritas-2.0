@@ -10,6 +10,7 @@ import { ConfigurationShopModule } from './modules/configurationShop/configurati
 import { ConfigModule } from '@nestjs/config';
 import { ProductModule } from './modules/product/product.module';
 import { CategoryModule } from './modules/category/category.module';
+import { OrderModule } from './modules/order/order.module';
 
 const domainsModules = [
   AuthModule,
@@ -17,7 +18,8 @@ const domainsModules = [
   AddressModule,
   ConfigurationShopModule,
   CategoryModule,
-  ProductModule
+  ProductModule,
+  OrderModule
 ];
 @Module({
   imports: [
