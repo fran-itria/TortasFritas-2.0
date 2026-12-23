@@ -1,4 +1,4 @@
-import { IsNumber, IsOptional, IsString } from "class-validator";
+import { IsInt, IsNumber, IsOptional, IsString, Min } from "class-validator";
 
 
 
@@ -16,4 +16,9 @@ export class CreateOptionDto {
     @IsNumber()
     @IsOptional()
     stock?: number
+
+    @IsInt()
+    @Min(1)
+    @IsOptional()
+    stockUnits?: number
 }

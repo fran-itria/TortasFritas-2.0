@@ -1,5 +1,4 @@
-import { Type } from "class-transformer";
-import { IsArray, IsBoolean, IsNumber, IsOptional, IsString } from "class-validator";
+import { IsArray, IsBoolean, IsInt, IsNumber, IsOptional, IsString, Min } from "class-validator";
 
 export class CreateProductDto {
     @IsString()
@@ -26,6 +25,11 @@ export class CreateProductDto {
     @IsNumber()
     @IsOptional()
     stock?: number
+
+    @IsInt()
+    @Min(0)
+    @IsOptional()
+    preparationHours?: number
 
     @IsNumber()
     @IsOptional()

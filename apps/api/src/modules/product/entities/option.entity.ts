@@ -38,4 +38,12 @@ export class Option extends BaseEntity {
         nullable: true
     })
     stock?: number
+
+    // Cuánto descuenta esta opción de Product.stock (null = no descuenta por opción)
+    @Column({
+        name: "stock_units",
+        type: "integer",
+        nullable: true
+    })
+    stockUnits?: number
 }

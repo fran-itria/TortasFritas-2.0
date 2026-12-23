@@ -55,4 +55,12 @@ export class Product extends BaseEntity {
     })
     stock?: number
 
+    // Horas de anticipación necesarias para pedirlo
+    @Column({
+        name: "preparation_hours",
+        type: "integer",
+        default: 0
+    })
+    preparationHours!: number
+
 }

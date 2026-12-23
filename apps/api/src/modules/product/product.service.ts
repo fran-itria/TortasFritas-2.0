@@ -49,6 +49,7 @@ export class ProductService {
         'product.basePrice',
         'product.active',
         'product.stock',
+        'product.preparationHours',
 
         'productGroup.id',
         'productGroup.minSelection',
@@ -63,6 +64,7 @@ export class ProductService {
         'option.name',
         'option.aditionalPrice',
         'option.active',
+        'option.stockUnits',
       ])
       .getMany()
   }
@@ -91,7 +93,8 @@ export class GroupOptionsService {
         options: {
           name: true,
           active: true,
-          stock: true
+          stock: true,
+          stockUnits: true
         }
       }
     })
