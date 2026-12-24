@@ -7,7 +7,7 @@ import { BaseEntity } from "../../../common/entities/baseEntity";
 
 @Entity("order_item")
 export class OrderItem extends BaseEntity {
-    @ManyToOne(() => Order, (order) => order.items)
+    @ManyToOne(() => Order, (order) => order.items, { onDelete: "CASCADE" })
     @JoinColumn({ name: "orderId" })
     order!: Order
 

@@ -6,7 +6,7 @@ import { User } from "../../users/entity/user.entity";
 
 @Entity("payment")
 export class Payment extends BaseEntity {
-    @ManyToOne(() => Order, (order) => order.payments)
+    @ManyToOne(() => Order, (order) => order.payments, { onDelete: "CASCADE" })
     @JoinColumn({ name: "orderId" })
     order!: Order
 
