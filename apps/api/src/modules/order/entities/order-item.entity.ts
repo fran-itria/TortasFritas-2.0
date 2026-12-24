@@ -36,6 +36,7 @@ export class OrderItem extends BaseEntity {
     })
     quantity!: number
 
+    // Es regalo 
     @Column({
         name: "is_gift",
         type: "boolean",

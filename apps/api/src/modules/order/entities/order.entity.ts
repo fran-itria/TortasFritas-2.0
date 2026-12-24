@@ -1,7 +1,7 @@
 import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from "typeorm";
 import { BaseEntity } from "../../../common/entities/baseEntity";
 import { User } from "../../users/entity/user.entity";
-import { OrderState, PaymentMethod, PaymentState } from "@delivery/shared"
+import { DeliveryMethod, OrderState, PaymentMethod, PaymentState } from "@delivery/shared"
 import { OrderItem } from "./order-item.entity";
 import { Payment } from "./payment.entity";
 import { OrderStateHistory } from "./order-state-history.entity";
@@ -70,6 +70,35 @@ export class Order extends BaseEntity {
     deliveredCost!: number
 
     @Column({
+        name: "delivered_method",
+        type: "enum",
+        enum: DeliveryMethod,
+        default: DeliveryMethod.PICKUP
+    })
+    deliveredMethod!: DeliveryMethod
+
+    @Column({
+        name: "client_name",
+        type: "varchar",
+        nullable: false
+    })
+    client_name!: string
+
+    @Column({
+        name: "client_lastname",
+        type: "varchar",
+        nullable: false
+    })
+    client_lastname!: string
+
+    @Column({
+        name: "client_phone",
+        type: "varchar",
+        nullable: false
+    })
+    client_phone!: string
+
+    @Column({
         name: "discount",
         type: "integer",
         nullable: true
@@ -111,7 +140,6 @@ export class Order extends BaseEntity {
         nullable: true
     })
     deliveredAt?: Date
-
 
     @ManyToOne(() => User, (user) => user.orders, {
         nullable: true,

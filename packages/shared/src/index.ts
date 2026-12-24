@@ -30,3 +30,6 @@ export * from './schemas/couponState.schema'
 
 export * from './enums/expenseState.enum'
 export * from './schemas/expenseState.schema'
+
+export * from './enums/deliveryMethod.enum'
+export * from './schemas/deliveryMethod.schema'
