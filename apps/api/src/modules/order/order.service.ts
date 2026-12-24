@@ -10,6 +10,7 @@ import { discountStock } from './services/discountStock';
 import { createOrder } from './services/createOrder';
 import { Order } from './entities/order.entity';
 import { InjectRepository } from '@nestjs/typeorm';
+import { createPayment } from './services/createPayment';
 
 @Injectable()
 export class OrderService {
@@ -27,6 +28,7 @@ export class OrderService {
       const lines = buildItems(products, productsDb)
       await discountStock(lines, manager)
       const order = await createOrder(lines, createOrderDto, manager, user)
+      await createPayment(order, manager)
 
       return {
         id: order.id,
@@ -44,6 +46,7 @@ export class OrderService {
       .leftJoin('order.items', 'item')
       .leftJoin('item.options', 'option')
       .leftJoin('order.payments', 'payment')
+      .leftJoin('payment.verifiedBy', 'verifiedBy')
       .leftJoin('order.stateHistory', 'stateHistory')
       .select([
         'order.id',
@@ -60,6 +63,12 @@ export class OrderService {
         'order.paymentState',
         'order.reasonRejected',
         'order.deliveredMethod',
+
+        'payment.id',
+        'payment.state',
+        'payment.amount',
+        'payment.method',
+        'verifiedBy.id',
 
         'item.id',
         'item.productName',
