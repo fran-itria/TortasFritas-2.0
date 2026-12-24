@@ -10,9 +10,11 @@
     "build": "pnpm -r build",
     "build:shared": "pnpm --filter @delivery/shared build",
     "build:api": "pnpm --filter \"api...\" build",
-    "dev": "pnpm run \"/^dev:(shared|api)$/\"",
+    "build:web": "pnpm --filter \"web...\" build",
+    "dev": "pnpm run \"/^dev:(shared|api|web)$/\"",
     "dev:shared": "pnpm --filter @delivery/shared dev",
     "dev:api": "pnpm --filter api start:dev",
+    "dev:web": "pnpm --filter web dev",
     "start:api": "pnpm --filter api start:prod",
     "lint": "pnpm -r --if-present lint",
     "test": "pnpm -r --if-present test"
