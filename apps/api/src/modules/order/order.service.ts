@@ -1,18 +1,22 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { UpdateOrderDto } from './dto/update-order.dto';
 import { validateData } from './services/validate';
-import { DataSource } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { User } from '../users/entity/user.entity';
 import { validateProducts } from './services/validateProducts';
 import { buildItems } from './services/buildItems';
 import { discountStock } from './services/discountStock';
 import { createOrder } from './services/createOrder';
+import { Order } from './entities/order.entity';
+import { InjectRepository } from '@nestjs/typeorm';
 
 @Injectable()
 export class OrderService {
   constructor(
-    private readonly dataSource: DataSource
+    private readonly dataSource: DataSource,
+    @InjectRepository(Order)
+    private readonly orderRepository: Repository<Order>
   ) { }
   async create(createOrderDto: CreateOrderDto, user?: User) {
     const { products, deliveredAt } = createOrderDto
@@ -35,8 +39,42 @@ export class OrderService {
     })
   }
 
-  findAll() {
-    return `This action returns all order`;
+  async findAll() {
+    const orders = await this.orderRepository.createQueryBuilder('order')
+      .leftJoin('order.items', 'item')
+      .leftJoin('item.options', 'option')
+      .leftJoin('order.payments', 'payment')
+      .leftJoin('order.stateHistory', 'stateHistory')
+      .select([
+        'order.id',
+        'order.number',
+        'order.createdAt',
+        'order.direction',
+        'order.lat',
+        'order.lng',
+        'order.subtotal',
+        'order.total',
+        'order.deliveredCost',
+        'order.references',
+        'order.discount',
+        'order.paymentState',
+        'order.reasonRejected',
+        'order.deliveredMethod',
+
+        'item.id',
+        'item.productName',
+        'item.price',
+        'item.quantity',
+        'item.isGift',
+
+        'option.id',
+        'option.optionName',
+        'option.quantity',
+        'option.aditionalPrice',
+      ])
+      .getMany()
+    if (!orders) throw new NotFoundException("No hay ordenes registradas")
+    return orders;
   }
 
   findOne(id: number) {

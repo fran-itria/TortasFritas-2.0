@@ -7,6 +7,8 @@ import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { OptionalJwtAuthGuard } from '../../common/guards/optional-jwt-auth.guard';
 import { User } from '../users/entity/user.entity';
 import type { Response } from 'express';
+import { Roles } from '../../common/decorators/roles.decorator';
+import { Role } from '@delivery/shared';
 
 @Controller('order')
 export class OrderController {
@@ -24,9 +26,11 @@ export class OrderController {
     res.status(201).json(order)
   }
 
+  @Roles(Role.ADMIN)
   @Get()
-  findAll() {
-    return this.orderService.findAll();
+  async findAll(@Res() res: Response) {
+    const orders = await this.orderService.findAll();
+    res.status(200).json(orders)
   }
 
   @Get(':id')
