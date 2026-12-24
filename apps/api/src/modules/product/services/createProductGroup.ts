@@ -2,10 +2,11 @@ import { NotFoundException } from "@nestjs/common"
 import { EntityManager } from "typeorm"
 import { GroupOptions } from "../entities/group-options.entity"
 import { ProductGroup } from "../entities/product-group.entity"
+import { Product } from "../entities/product.entity"
 
 interface Props {
     manager: EntityManager,
-    product: { id: string },
+    product: Product,
     groupOptionId?: string,
     maxSelection?: number,
     minSelection?: number,
