@@ -27,7 +27,7 @@ export class ProductService {
       await createImages({ images, manager, productId: product.id })
       await createProductGroup({
         manager,
-        product: { id: product.id },
+        product,
         groupOptionId: dto.groupOptionId,
         maxSelection: dto.maxSelection,
         minSelection: dto.minSelection,
