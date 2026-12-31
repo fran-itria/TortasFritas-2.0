@@ -1,0 +1,31 @@
+header {
+    display: flex;
+    justify-content: space-between;
+}
+
+header div {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    @media (max-width: 1024px) {
+        font-size: 50px;
+    }
+}
+
+.logo {
+    border-radius: 50px;
+    height: 100px;
+
+    @media (max-width: 1024px) {
+        height: 50px;
+    }
+}
+
+button {
+    background: var(--surface);
+    border: var(--border) solid 3px;
+    border-radius: 100%;
+    height: 50px;
+    width: 50px;
+}

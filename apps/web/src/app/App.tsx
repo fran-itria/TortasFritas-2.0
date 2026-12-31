@@ -1,7 +1,8 @@
 import { Route, Routes, useLocation } from 'react-router'
 import './App.css'
 import FooterNav from './layouts/FooterNav'
-import { ChatIcon, HomeIcon, OrdersIcon, PointsIcon, ProfileIcon } from './layouts/Icons'
+import { ChatIcon, HomeIcon, OrdersIcon, PointsIcon, ProfileIcon } from './Icons'
+import Header from '../components/Header/Header'
 
 function App() {
   const path = useLocation()
@@ -21,8 +22,11 @@ function App() {
   return (
     <div>
       {!isAuthPage && <FooterNav navItems={navItems} actualPath={actualPath!} />}
-      <Routes>
-      </Routes>
+      <main style={{ paddingTop: 30, paddingInline: 25 }}>
+        {!isAuthPage && <Header />}
+        <Routes>
+        </Routes>
+      </main>
     </div>
   )
 }
