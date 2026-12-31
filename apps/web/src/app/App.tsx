@@ -1,15 +1,27 @@
 import { Route, Routes, useLocation } from 'react-router'
 import './App.css'
 import FooterNav from './layouts/FooterNav'
+import { ChatIcon, HomeIcon, OrdersIcon, PointsIcon, ProfileIcon } from './layouts/Icons'
 
 function App() {
   const path = useLocation()
-  const notLogin = path.pathname.includes("login") || path.pathname.includes("register")
+  const isAuthPage = ['/login', '/register'].includes(path.pathname)
+
+  const navItems = [
+    { title: 'Inicio', to: '/', Icon: HomeIcon },
+    { title: 'Pedidos', to: '/pedidos', Icon: OrdersIcon },
+    { title: 'Chat', to: '/chat', Icon: ChatIcon },
+    { title: 'Puntos', to: '/puntos', Icon: PointsIcon },
+    { title: 'Perfil', to: '/perfil', Icon: ProfileIcon },
+    // ...
+  ]
+
+  const actualPath = navItems.find(item => item.title.toLowerCase() == path.pathname.split('/')[1].toLowerCase())?.title
 
   return (
     <div>
+      {!isAuthPage && <FooterNav navItems={navItems} actualPath={actualPath!} />}
       <Routes>
-        <Route path={notLogin ? '*' : ''} element={<FooterNav />}></Route>
       </Routes>
     </div>
   )

@@ -5,7 +5,9 @@
 
   --text: light-dark(#6b6375, #9ca3af);
   --text-h: light-dark(#060d06, #f3f4f6);
-  --bg: light-dark(#fff, #161d17);
+  --bg: light-dark(#f0f0f0, #080b09);
+  --bgFooter: light-dark(#f0f0f0, #0e1410);
+  --border: light-dark(#f0f0f0, #659061);
   --code-bg: light-dark(#f4f3ec, #1f2028);
   --accent: light-dark(#aa3bff, #c084fc);
   --accent-bg: light-dark(rgba(170, 59, 255, 0.1), rgba(192, 132, 252, 0.15));
@@ -14,7 +16,7 @@
   --shadow:
     light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4)) 0 10px 15px -3px,
     light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.25)) 0 4px 6px -2px;
-  --icon: light-dark(#0e4100, #1aff00);
+  --icon: light-dark(#0e4100, #659061);
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
@@ -45,9 +47,9 @@
 #root {
   width: 1126px;
   max-width: 100%;
-  margin: 0 auto;
+  /* margin: 0 auto; */
   text-align: center;
-  border-inline: 1px solid var(--border);
+  /* border-inline: 1px solid var(--border); */
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -104,4 +106,26 @@ code {
   line-height: 135%;
   padding: 4px 8px;
   background: var(--code-bg);
+}
+
+a {
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--text);
+}
+
+a.active {
+  color: var(--icon);
+}
+
+footer {
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  width: 100vw;
+  position: fixed;
+  bottom: 0px;
+  background-color: var(--bgFooter);
+  padding-block: 10px;
+  border-top: var(--border) 1px solid;
 }
