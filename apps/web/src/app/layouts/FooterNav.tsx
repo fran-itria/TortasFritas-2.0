@@ -15,7 +15,7 @@ export default function FooterNav({ navItems, actualPath }: {
     return <footer>
         {navItems.map(({ Icon, title, to }) => (
             <NavLink to={to} onClick={() => setActive(title)}>
-                <Icon color={active == title ? "var(--icon)" : "var(--text)"} />
+                <Icon color={active == title ? "var(--icon)" : "var(--text-muted)"} />
                 <p style={{ fontSize: '12px' }}>{title}</p>
             </NavLink>
         ))}

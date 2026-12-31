@@ -3,13 +3,41 @@
      light-dark(claro, oscuro) elige el color según color-scheme. */
   color-scheme: light dark;
 
-  --text: light-dark(#6b6375, #9ca3af);
+  /* Colores del diseño de UI */
+  --bg: light-dark(#f7f8f3, #121513);
+  --surface: light-dark(#ffffff, #1c211e);
+  /* tarjetas, inputs */
+  --surface-2: light-dark(#eef0eb, #262c28);
+  /* pista del selector, etiquetas neutras */
+  --surface-active: light-dark(#ffffff, #424b45);
+  /* opción elegida del selector */
+  --border: light-dark(#e4e4e2, #323a35);
+  --off: light-dark(#e3e5e0, #4a534d);
+  /* interruptor apagado, resto de las barras */
+
+  --text: light-dark(#161817, #f1f3ef);
+  --text-muted: light-dark(#515352, #a9b2ac);
+
+  /* --primary es fondo (botones, chips); --accent es para textos e íconos */
+  --primary: light-dark(#1f6f4a, #24784f);
+  --on-primary: #ffffff;
+  --accent: light-dark(#1f6f4a, #74d3a0);
+  --accent-soft: light-dark(#e0f0e6, #1b3628);
+  --image: light-dark(#e1ece4, #243a2f);
+  /* foto vacía, avatares */
+
+  --warning: light-dark(#6c5300, #f3c86f);
+  --warning-soft: light-dark(#fdf1d7, #3b2e12);
+  --danger: light-dark(#ad200c, #ff9d91);
+  --danger-soft: light-dark(#fce8e7, #43221e);
+
+  --map-block: light-dark(#e9ebe6, #1e2420);
+  --map-road: light-dark(#ffffff, #343d37);
+  --map-route: light-dark(#1f6f4a, #4fbf87);
+
   --text-h: light-dark(#060d06, #f3f4f6);
-  --bg: light-dark(#f0f0f0, #080b09);
   --bgFooter: light-dark(#f0f0f0, #0e1410);
-  --border: light-dark(#f0f0f0, #659061);
   --code-bg: light-dark(#f4f3ec, #1f2028);
-  --accent: light-dark(#aa3bff, #c084fc);
   --accent-bg: light-dark(rgba(170, 59, 255, 0.1), rgba(192, 132, 252, 0.15));
   --accent-border: light-dark(rgba(170, 59, 255, 0.5), rgba(192, 132, 252, 0.5));
   --social-bg: light-dark(rgba(244, 243, 236, 0.5), rgba(47, 48, 58, 0.5));
@@ -111,7 +139,7 @@ code {
 a {
   text-decoration: none;
   font-weight: 500;
-  color: var(--text);
+  color: var(--text-muted);
 }
 
 a.active {
